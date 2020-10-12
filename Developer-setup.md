@@ -1,5 +1,6 @@
 ## Requirements
 - [NodeJS](https://nodejs.org/en/) (at least v14)
+- Mysql or Mariadb
 
 ## Scripts needed
 - `.git/hooks/pre-commit`
@@ -28,3 +29,14 @@ git add "./*glob*"
 
 exit 0
 ```
+
+## Create the database
+```mysql
+[mysql]: CREATE USER 'glowing-octo-guacamole'@'localhost' IDENTIFIED BY 'p@ssword';
+[mysql]: CREATE DATABASE glowingOctoGuacamoleDev;
+[mysql]: GRANT ALL PRIVILEGES ON glowingOctoGuacamoleDev.* TO 'glowing-octo-guacamole'@'localhost';
+```
+
+## Run development server
+
+You can use `nodemon` to auto-reload the servers on changes. You can launch two instances, one for `client/` and the other for `server/`
