@@ -1,6 +1,3 @@
-Coding conventions & Repository guidelines
-==========================================
-
 ## Github Repository Guidelines
 
 This repository contains two major branches:
