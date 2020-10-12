@@ -1,1 +1,1 @@
-Welcome to the glowing-octo-guacamole wiki!
+Welcome to the **glowing-octo-guacamole** wiki!
