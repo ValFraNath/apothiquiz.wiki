@@ -6,23 +6,25 @@
 ```BASH
 #!/bin/sh
 
-cd "$(git rev-parse --show-toplevel)"
+cd "$(git rev-parse --show-toplevel)" || exit 1
 
-cd server
+cd server || exit 1
 npm run format
-if [ ! "$(npm run lint)" ]; then
+npm run lint
+if [ "$?" ]; then
   echo "Error in linting: run 'npm run lint' in server directory to know more"
   exit 1
 fi
 
-cd ../client
+cd ../client || exit 1
 npm run format
-if [ ! "$(npm run lint)" ]; then
+npm run lint
+if [ "$?" ]; then
   echo "Error in linting: run 'npm run lint' in client directory to know more"
   exit 1
 fi
 
-git add *
+git add "./*glob*"
 
 exit 0
 ```
