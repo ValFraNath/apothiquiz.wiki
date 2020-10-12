@@ -25,7 +25,8 @@ fi
 
 git add -A
 
-exit 0```
+exit 0
+```
 
 ## Create the database
 ```mysql
