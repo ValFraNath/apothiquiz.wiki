@@ -24,4 +24,5 @@ fi
 
 git add *
 
-exit 0```
+exit 0
+```
