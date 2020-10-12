@@ -12,7 +12,7 @@ cd "$(git rev-parse --show-toplevel)" || exit 1
 cd server || exit 1
 npm run format
 npm run lint
-if [ "$?" ]; then
+if [ "$?" -neq 0 ]; then
   echo "Error in linting: run 'npm run lint' in server directory to know more"
   exit 1
 fi
@@ -20,7 +20,7 @@ fi
 cd ../client || exit 1
 npm run format
 npm run lint
-if [ "$?" ]; then
+if [ "$?" -neq 0 ]; then
   echo "Error in linting: run 'npm run lint' in client directory to know more"
   exit 1
 fi
