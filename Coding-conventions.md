@@ -1,6 +1,6 @@
 ## JavaScript
 
-We use the default Prettier configuration.
+We use the [default Prettier configuration](https://prettier.io/docs/en/options.html).
 
 ## SASS
 
