@@ -11,24 +11,21 @@ cd "$(git rev-parse --show-toplevel)" || exit 1
 
 cd server || exit 1
 npm run format
-npm run lint
-if [ "$?" -neq 0 ]; then
+if ! npm run lint; then
   echo "Error in linting: run 'npm run lint' in server directory to know more"
   exit 1
 fi
 
 cd ../client || exit 1
 npm run format
-npm run lint
-if [ "$?" -neq 0 ]; then
+if ! npm run lint; then
   echo "Error in linting: run 'npm run lint' in client directory to know more"
   exit 1
 fi
 
-git add "./*"
+git add -A
 
-exit 0
-```
+exit 0```
 
 ## Create the database
 ```mysql
