@@ -1,6 +1,6 @@
 ## Requirements
 - [NodeJS](https://nodejs.org/en/) (at least v14)
-- Mysql or Mariadb
+- MySQL or MariaDB
 
 ## Scripts needed
 - `.git/hooks/pre-commit`
