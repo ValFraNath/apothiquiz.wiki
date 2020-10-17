@@ -4,24 +4,16 @@
 
 ## Scripts needed
 - `.git/hooks/pre-commit`
-```BASH
+```bash
 #!/bin/sh
 
-cd "$(git rev-parse --show-toplevel)" || exit 1
+cd "$(git rev-parse --show-toplevel)/server" || exit 1
+npm run format || exit 1
+npm run lint || exit 1
 
-cd server || exit 1
-npm run format
-if ! npm run lint; then
-  echo "Error in linting: run 'npm run lint' in server directory to know more"
-  exit 1
-fi
-
-cd ../client || exit 1
-npm run format
-if ! npm run lint; then
-  echo "Error in linting: run 'npm run lint' in client directory to know more"
-  exit 1
-fi
+cd "$(git rev-parse --show-toplevel)/client" || exit 1
+npm run format || exit 1
+npm run lint || exit 1
 
 git add -A
 
