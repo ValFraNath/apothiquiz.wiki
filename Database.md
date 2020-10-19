@@ -18,7 +18,8 @@ TODO
 
 1. Add the new version in the `versions` array in `/server/db/database.js`
 2. Add the update SQL script in the `/server/db/updates/` directory, following the naming convention : `db_AAAAMMJJ_to_AAAAMMJJ.sql`
-
+3. Complete the `structure` object in `server/test/database.test.js`
+ 
 #### Update script template
 ```sql
 START TRANSACTION;
