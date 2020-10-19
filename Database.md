@@ -13,7 +13,7 @@ TODO
 ## How to update the database
 
 - [ ] Add the new version in the `versions` array in `/server/db/database.js`
-- [ ] Add the update SQL script in the `/server/db/updates/` directory, following the named convention : `db_AAAAMMJJ_to_AAAAMMJJ.sql`
+- [ ] Add the update SQL script in the `/server/db/updates/` directory, following the naming convention : `db_AAAAMMJJ_to_AAAAMMJJ.sql`
 
 #### Update script template
 ```sql
