@@ -10,6 +10,7 @@ TODO
 |        Version        | Changes                    
 |-----------------------|-
 |       2020-10-18      | Tables `molecule`, `class` & `property` implemented
+| 2020-10-21 | Remove the `mo_name` field in the `molecule` table|
 
 ***
 
