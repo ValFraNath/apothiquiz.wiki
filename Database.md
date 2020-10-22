@@ -23,12 +23,10 @@ TODO
  
 #### Update script template
 ```sql
-START TRANSACTION;
 
 -- YOUR SCRIPT HERE
 
 UPDATE `system` SET `sy_version` = "AAAA-MM-JJ"; -- Insert version
-COMMIT;
 ```
 
               
