@@ -1,10 +1,10 @@
-## Requirements
+# Requirements
 
 - nodeJS v14
 - mysql or mariadb
 - `pm2`
 
-## Create the database
+# Create the database
 
 On the VPS, create the database with:
 
@@ -14,7 +14,7 @@ On the VPS, create the database with:
 [mysql]: GRANT ALL PRIVILEGES ON glowingOctoGuacamole.* TO 'glowing-octo-guacamole'@'localhost';
 ```
 
-## Configure the server
+# Configure the server
 
 After pulling the repository, create the `/server/.env` configuration file, and put these informations:
 
@@ -27,14 +27,15 @@ DB_PASSWORD=__YOUR_PASSWORD_HERE__
 DB_DATABASE=glowingOctoGuacamole
 ```
 
-## Launch the app for the first time
+# Launch the app for the first time
 
 In `/server/`, launch the app for the first time using `pm2`
+
 ```bash
 $ pm2 start index.js --name glowing-octo-guacamole-prod
 ```
 
-## Serve the app
+# Serve the app
 
 You can access to the app with `VPS_IP:$POST`, or by setting up a proxy as [nginx](https://www.nginx.com/) in front of the app. This is our nginx configuration.
 
@@ -60,9 +61,10 @@ server {
 }
 ```
 
-## Script to update and restart
+# Script to update and restart
 
 This script should be called each time code is pushed to the `main` or `production` branches.
+
 ```bash
 #!/bin/sh
 
@@ -114,4 +116,3 @@ fi
 
 exit 0
 ```
-

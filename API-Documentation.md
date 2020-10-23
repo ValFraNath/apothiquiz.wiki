@@ -1,30 +1,27 @@
-# API Documentation
+- [Introduction](#introduction)
+- [Schema](#schema)
+- [Authentication](#authentication)
+- [Endpoints](#endpoints)
+  - [System](#system)
+    - [[GET] Get server status](#get-get-server-status)
 
-- [API Documentation](#api-documentation)
-  - [Introduction](#introduction)
-  - [Schema](#schema)
-  - [Authentication](#authentication)
-  - [Endpoints](#endpoints)
-    - [System](#system)
-      - [[GET] Get server status](#get-get-server-status)
-
-## Introduction
+# Introduction
 
 The application uses the API to interact with the server.
 
-## Schema
+# Schema
 
 All API access is through HTTP(S) requests at domain.tld/api/v1. All request and response bodies are `application/json`.
 
-## Authentication
+# Authentication
 
 Not required for the moment
 
-## Endpoints
+# Endpoints
 
-### System
+## System
 
-#### [GET] Get server status
+### [GET] Get server status
 
 **Endpoint**: `/api/v1/status`
 

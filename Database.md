@@ -1,32 +1,34 @@
-## UML Diagram
+- [UML Diagram](#uml-diagram)
+- [Database changelog](#database-changelog)
+- [How to update the database](#how-to-update-the-database)
+  - [Update script template](#update-script-template)
+
+# UML Diagram
+
 TODO
 
+---
 
-***
+# Database changelog
 
+| Version    | Changes                                             |
+| ---------- | --------------------------------------------------- |
+| 2020-10-18 | Tables `molecule`, `class` & `property` implemented |
+| 2020-10-21 | Remove the `mo_name` field in the `molecule` table  |
 
-## Database changelog
+---
 
-|        Version        | Changes                    
-|-----------------------|-
-|       2020-10-18      | Tables `molecule`, `class` & `property` implemented
-| 2020-10-21 | Remove the `mo_name` field in the `molecule` table|
-
-***
-
-
-## How to update the database
+# How to update the database
 
 1. Add the new version in the `versions` array in `/server/db/database.js`
 2. Add the update SQL script in the `/server/db/updates/` directory, following the naming convention : `db_AAAAMMJJ_to_AAAAMMJJ.sql`
 3. Complete the `structure` object in `server/test/database.test.js`
- 
-#### Update script template
+
+## Update script template
+
 ```sql
 
 -- YOUR SCRIPT HERE
 
 UPDATE `system` SET `sy_version` = "AAAA-MM-JJ"; -- Insert version
 ```
-
-              
