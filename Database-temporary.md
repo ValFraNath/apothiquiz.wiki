@@ -1,3 +1,5 @@
+Script to fill all the database tables.
+
 ```SQL
 INSERT INTO class (cl_id, cl_name) 
 VALUES 
