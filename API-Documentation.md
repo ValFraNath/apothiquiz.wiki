@@ -46,11 +46,13 @@ Not required for the moment
 
 ```json
 {
-  "question" : {
-    "type" : number
-    "subject" : string
-    "goodAnswer" :  string
-    "badAnswers" : Array<string>
-  } 
+ "question":
+    {
+      "type": 1,
+      "subject": "anticonvulsivants",
+      "goodAnswer": "phénytoïne",
+      "badAnswers": ["aciclovir","oseltamivir","efavirenz"]
+    }
 }
+
 ```
