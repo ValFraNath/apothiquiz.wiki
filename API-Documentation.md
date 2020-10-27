@@ -35,3 +35,22 @@ Not required for the moment
   "db_version": "2020-10-21"
 }
 ```
+
+### [GET] Get a random question
+
+**Endpoint**: `/api/v1/question/:type`
+
+**Parameters**: `type` The question type you want
+
+**Response format**:
+
+```json
+{
+  "question" : {
+    "type" : number
+    "subject" : string
+    "goodAnswer" :  string
+    "badAnswers" : Array<string>
+  } 
+}
+```
