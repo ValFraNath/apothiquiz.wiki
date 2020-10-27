@@ -8,7 +8,7 @@ VALUES
 (3, 'VIH'),
 (4, 'anticonvulsivants');
 
-INSERT INTO molecule (mo_ID, mo_dci, mo_difficulty, mo_skeletal_formula)
+INSERT INTO molecule (mo_id, mo_dci, mo_difficulty, mo_skeletal_formula)
 VALUES
 (1, 'amantadine', 1, 'C10H17N'),
 (2, 'oseltamivir', 1, 'C16H28N2O4'),
