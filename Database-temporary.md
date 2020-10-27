@@ -4,7 +4,7 @@ Script to fill all the database tables.
 INSERT INTO class (cl_id, cl_name) 
 VALUES 
 (1, 'virus de la grippe'),
-(2, 'heprès'),
+(2, 'herpès'),
 (3, 'VIH'),
 (4, 'anticonvulsivants');
 
