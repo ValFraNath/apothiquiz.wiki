@@ -4,8 +4,11 @@
 - [Endpoints](#endpoints)
   - [System](#system)
     - [[GET] Get server status](#get-get-server-status)
-    - [[GET] Get a random question](https://github.com/nathanaelhoun/glowing-octo-guacamole/wiki/API-documentation#get-get-a-random-question)
+    - [[GET] Get a random question](#get-get-a-random-question)
     
+| Hey  |  HO  |
+|---|---|
+|   |   |
 
 # Introduction
 
