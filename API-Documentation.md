@@ -26,6 +26,8 @@ To connect to the application, the user must exist in the database, and provide 
 
 If all user data is correct, the API provides a token, which will be needed for future authenticated requests.
 
+-> See [Login endpoint](https://github.com/nathanaelhoun/glowing-octo-guacamole/wiki/API-documentation#post-login).
+
 ![Login system diagram](./ressources/AuthLoginDiagram.svg)
 
 _Diagram made with [sequencediagram.org](https://sequencediagram.org/) ([source](./ressources/AuthLoginDiagramSource.txt))._
