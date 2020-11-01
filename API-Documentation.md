@@ -6,9 +6,6 @@
     - [[GET] Get server status](#get-get-server-status)
     - [[GET] Get a random question](#get-get-a-random-question)
     
-| Hey  |  HO  |
-|---|---|
-|   |   |
 
 # Introduction
 
