@@ -5,7 +5,7 @@
 
 # UML Diagram
 
-TODO
+![Database diagram](./ressources/DbDiagram.png)
 
 ---
 
@@ -15,7 +15,8 @@ TODO
 | ---------- | --------------------------------------------------- |
 | 2020-10-18 | Tables `molecule`, `class` & `property` implemented |
 | 2020-10-21 | Remove the `mo_name` field in the `molecule` table  |
-| 2020-10-27 | Rename `mo_ID` to `mo_id`  |
+| 2020-10-27 | Rename `mo_ID` to `mo_id`                           |
+| 2020-10-31 | Add the `user` table                                |
 
 
 ---
