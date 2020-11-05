@@ -61,58 +61,62 @@ server {
 }
 ```
 
+Of course, you should setup HTTPS/SSL to secure the credential exchanges and [increase the app speed](https://www.httpvshttps.com/).
+You can do it with [Cerbot](https://certbot.eff.org/). After installing it, you can just run:
+```
+# certbot --nginx
+# systemctl reload nginx
+```
+
+It will update the nginx config and automatically redirect http to https!
+
 # Script to update and restart
 
-This script should be called each time code is pushed to the `main` or `production` branches.
+This script should be called each time a new Github release is published.
 
 ```bash
-#!/bin/sh
+#!/bin/bash
 
 if [ "$#" -ne 1 ]; then
-  echo "Ref branch not precised"
+  echo "Tag not precised"
   exit 1
 fi
 
-if ! [ "$1" = 'refs/heads/main' ] && ! [ "$1" = 'refs/heads/production' ]; then
+# This is a version tag
+if ! [ "${1:0:1}" = 'v' ]; then
   exit 0
 fi
 
-if [ "$1" = 'refs/heads/main' ]; then
-  cd /home/glowing-octo-guacamole/glowing-octo-guacamole-beta/ || exit 1
-else
-  cd /home/glowing-octo-guacamole/glowing-octo-guacamole-prod/ || exit 1
-fi
+# Assuming tag is newer than current tag
+
+echo "Beginning deployment for release \`$1\`"
+cd /home/glowing-octo-guacamole/glowing-octo-guacamole-prod/ || exit 1
 
 echo "Using Node v14"
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" # This loads nvm
 nvm use default || exit 1
 
-echo "Pulling code"
-git reset --hard || exit 1
+echo "Fetching code from Github"
+git fetch origin main || exit 1
+git reset --hard origin/main || exit 1
+git checkout main || exit 1
 
-if [ "$1" = 'refs/heads/main' ]; then
-  git pull origin main || exit 1
-else
-  git pull origin production || exit 1
-fi
+echo "Checkout to $1"
+git checkout "$1"
 
 echo "Building client"
 cd client || exit 1
 npm install --production || exit 1
 npm run build || exit 1
 cd .. || exit 1
+
 echo "Updating server"
 cd server || exit 1
 npm install --production || exit 1
-echo "Restart server"
 
-if [ "$1" = 'refs/heads/main' ]; then
-  pm2 restart glowing-octo-guacamole-beta || exit 1
-else
-  pm2 restart glowing-octo-guacamole-prod || exit 1
-fi
+echo "Restarting production server"
+pm2 restart glowing-octo-guacamole-prod || exit 1
 
 exit 0
 ```
