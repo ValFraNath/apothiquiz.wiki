@@ -116,7 +116,14 @@ Our client application automatically sets this header for all requests when the 
   "pseudo": "<pseudo (= ENT login)>",
   "wins": 0,
   "losses": 0,
-  "avatar": "<JSON formatted avatar>"
+  "avatar": {
+    "colorBG": "#......",
+    "colorBody": "#......",
+    "eyes": 0,
+    "hands": 0,
+    "hat": 0,
+    "mouth": 0,
+  }
 }
 ```
 
@@ -131,7 +138,14 @@ Our client application automatically sets this header for all requests when the 
 ```json
 {
   "pseudo": "<ENT login>",
-  "avatar": "<JSON formatted avatar>"
+  "avatar": {
+    "colorBG": "#......",
+    "colorBody": "#......",
+    "eyes": 0,
+    "hands": 0,
+    "hat": 0,
+    "mouth": 0,
+  }
 }
 ```
 
