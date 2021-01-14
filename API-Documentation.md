@@ -1,15 +1,13 @@
-- [Introduction](#introduction)
-- [Schema](#schema)
-- [Authentication](#authentication)
-  - [Login](#login)
-  - [Authenticated requests](#authenticated-requests)
-- [Endpoints](#endpoints)
-  - [System](#system)
-    - [[GET] Get server status](#get-get-server-status)
-  - [Quizz](#quizz)
-    - [[GET] Get a random question](#get-get-a-random-question)
-  - [User](#user)
-    - [[POST] Login](#post-login)
+- [Login](#login)
+- [Authenticated requests](#authenticated-requests)
+- [System](#system)
+  - [[GET] Get server status](#get-get-server-status)
+- [Quizz](#quizz)
+  - [[GET] Get a random question](#get-get-a-random-question)
+- [User](#user)
+  - [[POST] Login](#post-login)
+  - [[GET] Get informations for a user](#get-get-informations-for-a-user)
+  - [[PATCH] Update a user](#patch-update-a-user)
 
 # Introduction
 
@@ -38,7 +36,7 @@ _Diagram made with [sequencediagram.org](https://sequencediagram.org/) ([source]
 To send authenticated requests, you need to set the Authorization header as follows :
 
 ```json
-Authorization: Barear <token>
+Authorization: Bearer <token>
 ```
 
 Our client application automatically sets this header for all requests when the user is logged in.
@@ -50,9 +48,7 @@ Our client application automatically sets this header for all requests when the 
 ### [GET] Get server status
 
 **Endpoint**: `/api/v1/status`
-
 **Parameters**: /
-
 **Response format**:
 
 ```json
@@ -67,9 +63,7 @@ Our client application automatically sets this header for all requests when the 
 ### [GET] Get a random question
 
 **Endpoint**: `/api/v1/question/:type`
-
 **Parameters**: `type` The question type you want
-
 **Response format**:
 
 ```json
@@ -88,7 +82,6 @@ Our client application automatically sets this header for all requests when the 
 ### [POST] Login
 
 **Endpoint**: `/api/v1/user/login`
-
 **Body**:
 
 ```json
@@ -106,3 +99,33 @@ Our client application automatically sets this header for all requests when the 
   "token": "<your token>"
 }
 ```
+
+### [GET] Get informations for a user
+
+**Endpoint**: `/api/v1/user/{pseudo}` or `/api/v1/user/me`
+**Response format**:
+
+```json
+{
+  "pseudo": "<pseudo (= ENT login)>",
+  "wins": 0,
+  "losses": 0,
+  "avatar": "<JSON formatted avatar>"
+}
+```
+
+### [PATCH] Update a user
+
+**Endpoint**: `/api/v1/user/{pseudo}` or `/api/v1/user/me`
+**Authorization**: For the moment, users can only update themselves
+**Body**:
+
+```json
+{
+  "pseudo": "<ENT login>",
+  "avatar": "<JSON formatted avatar>"
+}
+```
+
+**Response format**:
+Same as [Get informations for a user](#get-get-informations-for-a-user)
