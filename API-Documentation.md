@@ -137,10 +137,9 @@ Our client application automatically sets this header for all requests when the 
 
 ```json
 {
-  "pseudo": "<ENT login>",
   "avatar": {
-    "colorBG": "#......",
-    "colorBody": "#......",
+    "colorBG": "#f2f2f2",
+    "colorBody": "#13254a",
     "eyes": 0,
     "hands": 0,
     "hat": 0,
@@ -150,4 +149,4 @@ Our client application automatically sets this header for all requests when the 
 ```
 
 **Response format**:
-Same as [Get informations for a user](#get-get-informations-for-a-user)
+Same as [Get informations for a user](#get-get-informations-for-a-user), with the updated informations
