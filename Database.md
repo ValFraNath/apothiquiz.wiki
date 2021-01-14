@@ -1,9 +1,10 @@
-- [UML Diagram](#uml-diagram)
-- [Database changelog](#database-changelog)
-- [How to update the database](#how-to-update-the-database)
-  - [Update script template](#update-script-template)
+- [Update script template](#update-script-template)
 
 # UML Diagram
+
+_version 2020-11-04_
+
+> This is not up to date !!
 
 ![Database diagram](./ressources/DbDiagram.png)
 
@@ -17,7 +18,8 @@
 | 2020-10-21 | Remove the `mo_name` field in the `molecule` table  |
 | 2020-10-27 | Rename `mo_ID` to `mo_id`                           |
 | 2020-10-31 | Add the `user` table                                |
-
+| 2020-11-04 | Restore foreign keys                                |
+| 2020-11-27 | Update `user` and set `duel` & `results` tables     |
 
 ---
 

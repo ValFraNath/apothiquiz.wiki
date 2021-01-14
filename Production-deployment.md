@@ -21,6 +21,8 @@ After pulling the repository, create the `/server/.env` configuration file, and 
 ```env
 PORT=5035
 
+TOKEN_PRIVATE_KEY=__RANDOM_KEY_HERE__
+
 DB_HOST=localhost
 DB_USER=glowing-octo-guacamole
 DB_PASSWORD=__YOUR_PASSWORD_HERE__
