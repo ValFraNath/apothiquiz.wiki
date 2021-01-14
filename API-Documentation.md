@@ -48,7 +48,9 @@ Our client application automatically sets this header for all requests when the 
 ### [GET] Get server status
 
 **Endpoint**: `/api/v1/status`
+
 **Parameters**: /
+
 **Response format**:
 
 ```json
@@ -63,7 +65,9 @@ Our client application automatically sets this header for all requests when the 
 ### [GET] Get a random question
 
 **Endpoint**: `/api/v1/question/:type`
+
 **Parameters**: `type` The question type you want
+
 **Response format**:
 
 ```json
@@ -82,6 +86,7 @@ Our client application automatically sets this header for all requests when the 
 ### [POST] Login
 
 **Endpoint**: `/api/v1/user/login`
+
 **Body**:
 
 ```json
@@ -103,6 +108,7 @@ Our client application automatically sets this header for all requests when the 
 ### [GET] Get informations for a user
 
 **Endpoint**: `/api/v1/user/{pseudo}` or `/api/v1/user/me`
+
 **Response format**:
 
 ```json
@@ -116,8 +122,10 @@ Our client application automatically sets this header for all requests when the 
 
 ### [PATCH] Update a user
 
-**Endpoint**: `/api/v1/user/{pseudo}` or `/api/v1/user/me`
+**Endpoint**: `/api/v1/user/{pseudo}` or `/api/v1/user/me` 
+
 **Authorization**: For the moment, users can only update themselves
+
 **Body**:
 
 ```json
