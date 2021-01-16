@@ -4,10 +4,6 @@
 
 _version 2021-01-16_
 
-> This is not up to date !!
-
-
-
 ---
 
 # Database changelog
