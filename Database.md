@@ -2,11 +2,11 @@
 
 # UML Diagram
 
-_version 2020-11-04_
+_version 2021-01-16_
 
 > This is not up to date !!
 
-![Database diagram](./ressources/DbDiagram.png)
+
 
 ---
 
@@ -14,12 +14,10 @@ _version 2020-11-04_
 
 | Version    | Changes                                             |
 | ---------- | --------------------------------------------------- |
-| 2020-10-18 | Tables `molecule`, `class` & `property` implemented |
-| 2020-10-21 | Remove the `mo_name` field in the `molecule` table  |
-| 2020-10-27 | Rename `mo_ID` to `mo_id`                           |
-| 2020-10-31 | Add the `user` table                                |
-| 2020-11-04 | Restore foreign keys                                |
-| 2020-11-27 | Update `user` and set `duel` & `results` tables     |
+| 2021-01-08 | New schema for molecules & properties               |
+| 2021-01-14 | Update the user table to store avatar               |
+| 2021-01-16 | `category` and `property` become `property` and `property_value`|
+
 
 ---
 
