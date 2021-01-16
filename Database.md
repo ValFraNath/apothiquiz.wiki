@@ -33,5 +33,6 @@ _version 2021-01-16_
 
 -- YOUR SCRIPT HERE
 
-UPDATE `system` SET `sy_version` = "AAAA-MM-JJ"; -- Insert version
+UPDATE `server_informations`
+    SET `value` = "AAAA-MM-DD" WHERE `key` = "api_version";
 ```
