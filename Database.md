@@ -4,7 +4,7 @@
 
 _version 2021-01-16_
 
-![Database diagram](./ressources/dbdiagram.PNG)
+![Database diagram](./ressources/dbdiagram.png)
 
 ---
 
