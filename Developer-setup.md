@@ -10,15 +10,19 @@
 ```bash
 #!/bin/sh
 
-cd "$(git rev-parse --show-toplevel)/server" || exit 1
-npm run format || exit 1
-npm run lint || exit 1
+if [ "$(git diff --name-only | grep "^server/")" != "" ]; then
+    cd "$(git rev-parse --show-toplevel)/server" || exit 1
+    npm run format || exit 1
+    npm run lint || exit 1
+    npm run test || exit 1
+fi
 
-cd "$(git rev-parse --show-toplevel)/client" || exit 1
-npm run format || exit 1
-npm run lint || exit 1
-
-git add -A
+if [ "$(git diff --name-only | grep "^client/")" != "" ]; then
+    cd "$(git rev-parse --show-toplevel)/client" || exit 1
+    npm run format || exit 1
+    npm run lint || exit 1
+    npm run test -- --watchAll=false || exit 1
+fi
 
 exit 0
 ```
