@@ -3,50 +3,6 @@
 - [NodeJS](https://nodejs.org/en/) (at least v14)
 - MySQL or MariaDB
 
-# Scripts needed
-
-- `.git/hooks/pre-commit`
-
-```bash
-#!/bin/sh
-
-cd "$(git rev-parse --show-toplevel)/server" || exit 1
-npm run format || exit 1
-npm run lint || exit 1
-
-cd "$(git rev-parse --show-toplevel)/client" || exit 1
-npm run format || exit 1
-npm run lint || exit 1
-
-git add -A
-
-exit 0
-```
-
-- `.git/hooks/post-merge` if you forget to `npm i` after a pull
-```bash
-#!/bin/sh
-
-function changed() {
-  git diff --name-only HEAD@{1} HEAD | grep "^$1" >/dev/null 2>&1
-}
-
-cd "$(git rev-parse --show-toplevel)/server" || exit 1
-if changed 'server/package-lock.json'; then
-  echo "📦 server/package-lock.json changed. Running npm install"
-  npm install || exit 1
-fi
-
-cd "$(git rev-parse --show-toplevel)/client" || exit 1
-if changed 'client/package-lock.json'; then
-  echo "📦 client/package-lock.json changed. Running npm install"
-  npm install || exit 1
-fi
-
-exit 0
-```
-
-
 # Create the database
 
 ```mysql
@@ -54,6 +10,11 @@ exit 0
 [mysql]: CREATE DATABASE glowingOctoGuacamoleDev;
 [mysql]: GRANT ALL PRIVILEGES ON glowingOctoGuacamoleDev.* TO 'glowing-octo-guacamole'@'localhost';
 ```
+
+# Scripts needed
+
+- Install the githook with `./githooks/setup-hooks.sh`
+- Insert test data in the database with the scripts in `./server/test/required_data/*.sql`. Note that the database is emptyied after each test.
 
 # Run development server
 
