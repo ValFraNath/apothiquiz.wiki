@@ -4,22 +4,12 @@ The `question` API [endpoint](https://github.com/nathanaelhoun/glowing-octo-guac
 
 The format of the questions is always the same (`type`, `subject`, `answers` & `goodAnswer`), it's the type that allows the question to be interpreted correctly.
 
----
 
-### Type 1 : **_Which molecule belongs to this class_** ?
+### Types of questions
 
-The wording of the question gives you a class, and 4 molecules, you have to find which molecule belongs to the given class.
-
-### Type 2 : **_What class does this molecule belong to_** ? 
-
-The wording of the question gives you a molecule, and 4 classes, you have to find to which class the molecule belongs.
-
-### Type 3 : **_Which molecule belongs to this system_** ?
-
-The wording of the question gives you a system, and 4 molecules, you have to find which molecule belongs to the given system.
-
-### Type 4 : **_What system does this molecule belong to_** ? 
-
-The wording of the question gives you a molecule, and 4 systems, you have to find to which system the molecule belongs.
-
-
+| Type | Wording                                    | Subject    | Answers     |
+| ---- | ------------------------------------------ | ---------- | ----------- |
+| 1    | Which molecule belongs to this class ?     | A class    | 4 molecules |
+| 2    | What class does this molecule belong to ?  | A molecule | 4 classes   |
+| 3    | Which molecule belongs to this system ?    | A system   | 4 molecules |
+| 4    | What system does this molecule belong to ? | A molecule | 4 systems   |
