@@ -6,7 +6,7 @@ The format of the questions is always the same (`type`, `subject`, `answers` & `
 
 ---
 
-### Type A  : **_Which molecule belongs to this class_** ?
+### Type A : **_Which molecule belongs to this class_** ?
 
 The wording of the question gives you a class, and 4 molecules, you have to find which molecule belongs to the given class.
 
@@ -14,11 +14,11 @@ The wording of the question gives you a class, and 4 molecules, you have to find
 
 The wording of the question gives you a molecule, and 4 classes, you have to find to which class the molecule belongs.
 
-### Type C  : **_Which molecule belongs to this system_** ?
+### Type C : **_Which molecule belongs to this system_** ?
 
 The wording of the question gives you a system, and 4 molecules, you have to find which molecule belongs to the given system.
 
-### Type D : **_What system does this molecule belong to_** ? 
+### Type C : **_What system does this molecule belong to_** ? 
 
 The wording of the question gives you a molecule, and 4 systems, you have to find to which system the molecule belongs.
 
