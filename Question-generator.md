@@ -18,7 +18,7 @@ The wording of the question gives you a molecule, and 4 classes, you have to fin
 
 The wording of the question gives you a system, and 4 molecules, you have to find which molecule belongs to the given system.
 
-### Type C : **_What system does this molecule belong to_** ? 
+### Type D : **_What system does this molecule belong to_** ? 
 
 The wording of the question gives you a molecule, and 4 systems, you have to find to which system the molecule belongs.
 
