@@ -1,7 +1,7 @@
 # Requirements
 
-- nodeJS v14
-- mysql or mariadb
+- nodeJS > v14
+- mariadb > v10.4
 - `pm2`
 
 # Create the database
