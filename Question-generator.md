@@ -4,7 +4,6 @@ The `question` API [endpoint](https://github.com/nathanaelhoun/glowing-octo-guac
 
 The format of the questions is always the same (`type`, `subject`, `answers` & `goodAnswer`), it's the type that allows the question to be interpreted correctly.
 
-
 ### Types of questions
 
 | Type | Wording                                    | Subject        | Answers        |
