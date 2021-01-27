@@ -9,9 +9,9 @@
 On the VPS, create the database with:
 
 ```
-[mysql]: CREATE USER 'glowing-octo-guacamole'@'localhost' IDENTIFIED BY '__YOUR_PASSWORD_HERE__';
-[mysql]: CREATE DATABASE glowingOctoGuacamole;
-[mysql]: GRANT ALL PRIVILEGES ON glowingOctoGuacamole.* TO 'glowing-octo-guacamole'@'localhost';
+[mariadb]: CREATE USER 'glowing-octo-guacamole'@'localhost' IDENTIFIED BY '__YOUR_PASSWORD_HERE__';
+[mariadb]: CREATE DATABASE glowingOctoGuacamole;
+[mariadb]: GRANT ALL PRIVILEGES ON glowingOctoGuacamole.* TO 'glowing-octo-guacamole'@'localhost';
 ```
 
 # Configure the server
@@ -65,6 +65,7 @@ server {
 
 Of course, you should setup HTTPS/SSL to secure the credential exchanges and [increase the app speed](https://www.httpvshttps.com/).
 You can do it with [Cerbot](https://certbot.eff.org/). After installing it, you can just run:
+
 ```
 # certbot --nginx
 # systemctl reload nginx

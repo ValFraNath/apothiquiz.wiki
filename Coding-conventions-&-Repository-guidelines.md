@@ -15,15 +15,11 @@ Developement (both bug fixes and new features) Pull Request are made against `ma
 
 We follow the [semantic versioning](https://semver.org) version scheme. Releases and changelog can be found in [our Github Releases](https://github.com/nathanaelhoun/glowing-octo-guacamole/releases).
 
-# API
-
-API documentation can be found [here](https://github.com/nathanaelhoun/glowing-octo-guacamole/wiki/API-documentation).
-
 # Coding conventions
 
 ## JavaScript
 
-We use the [default Prettier configuration](https://prettier.io/docs/en/options.html).
+We use the almost [default Prettier configuration](https://prettier.io/docs/en/options.html), with a printWith of 100 because we have big screen
 
 ## SASS
 
