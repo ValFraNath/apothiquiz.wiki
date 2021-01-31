@@ -52,6 +52,12 @@ server {
     client_max_body_size 50M;
 
     location / {
+        index index.html;
+        root /var/www/___LOCATION_OF_THE_BUILT_REACT_APP__;
+        try_files $uri /index.html =404;
+    }
+
+    location /api {
         proxy_set_header Host $http_host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_pass http://127.0.0.1:__YOUR_PORT__
