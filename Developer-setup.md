@@ -25,6 +25,10 @@ wiki/
 [mariadb]: CREATE USER 'glowing-octo-guacamole'@'localhost' IDENTIFIED BY 'p@ssword';
 [mariadb]: CREATE DATABASE glowingOctoGuacamoleDev;
 [mariadb]: GRANT ALL PRIVILEGES ON glowingOctoGuacamoleDev.* TO 'glowing-octo-guacamole'@'localhost';
+
+# Also create the database for tests
+[mariadb]: CREATE DATABASE gogTest;
+[mariadb]: GRANT ALL PRIVILEGES ON gogTest.* TO 'glowing-octo-guacamole'@'localhost';
 ```
 
 Insert test data in the database with the scripts in `./server/test/required_data/*.sql`. Note that the database is emptyied after each test.
