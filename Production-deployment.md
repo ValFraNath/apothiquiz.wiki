@@ -16,7 +16,7 @@ On the VPS, create the database with:
 
 # Configure the server
 
-After pulling the repository, create the `/server/.env` configuration file, and put these informations:
+After cloning the repository into something like `/var/www/`, create the `/server/.env` configuration file, and put these informations:
 
 ```env
 PORT=5035
@@ -43,24 +43,28 @@ You can access to the app with `VPS_IP:$POST`, or by setting up a proxy as [ngin
 
 ```conf
 server {
-    listen [::]:80;
-    listen 80;
-
-    server_name __YOUR_URL__
+    server_name beta.glowing-octo-guacamole.nathanaelhoun.fr;
 
     charset utf-8;
     client_max_body_size 50M;
 
+    root /home/glowing-octo-guacamole/glowing-octo-guacamole-beta/client/build;
+
     location / {
         index index.html;
-        root /var/www/___LOCATION_OF_THE_BUILT_REACT_APP__;
         try_files $uri /index.html =404;
+        add_header Cache-Control "no-store, no-cache, must-revalidate";
+    }
+
+    location /static {
+        expires 1y;
+        add_header Cache-Control "public";
     }
 
     location /api {
         proxy_set_header Host $http_host;
         proxy_set_header X-Real-IP $remote_addr;
-        proxy_pass http://127.0.0.1:__YOUR_PORT__
+        proxy_pass http://127.0.0.1:5035;
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
@@ -69,7 +73,7 @@ server {
 }
 ```
 
-Of course, you should setup HTTPS/SSL to secure the credential exchanges and [increase the app speed](https://www.httpvshttps.com/).
+You'll have to setup HTTPS/SSL to allow the PWA functionality, and to secure the credential exchanges and [increase the app speed](https://www.httpvshttps.com/).
 You can do it with [Cerbot](https://certbot.eff.org/). After installing it, you can just run:
 
 ```
