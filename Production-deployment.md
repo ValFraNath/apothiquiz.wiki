@@ -39,16 +39,16 @@ $ pm2 start index.js --name guacamole
 
 # Serve the app
 
-You can access to the app with `VPS_IP:$PORT`, or by setting up a proxy as [nginx](https://www.nginx.com/) in front of the app. This is our nginx configuration.
+You can access to the app with `VPS_IP:$PORT`, or by setting up a proxy as [nginx](https://www.nginx.com/) in front of the app. Here is an example of a nginx configuration, which serves the app without using the node server.
 
 ```conf
 server {
-    server_name beta.glowing-octo-guacamole.nathanaelhoun.fr;
+    server_name www.example.tld;
 
     charset utf-8;
     client_max_body_size 50M;
 
-    root /home/glowing-octo-guacamole/glowing-octo-guacamole-beta/client/build;
+    root /var/www/guacamole/client/build;
 
     location / {
         index index.html;
