@@ -9,9 +9,9 @@
 On the VPS, create the database with:
 
 ```
-[mariadb]: CREATE USER 'glowing-octo-guacamole'@'localhost' IDENTIFIED BY '__YOUR_PASSWORD_HERE__';
-[mariadb]: CREATE DATABASE glowingOctoGuacamole;
-[mariadb]: GRANT ALL PRIVILEGES ON glowingOctoGuacamole.* TO 'glowing-octo-guacamole'@'localhost';
+[mariadb]: CREATE USER 'guacamole'@'localhost' IDENTIFIED BY '__YOUR_PASSWORD_HERE__';
+[mariadb]: CREATE DATABASE guacamole;
+[mariadb]: GRANT ALL PRIVILEGES ON guacamole.* TO 'guacamole'@'localhost';
 ```
 
 # Configure the server
@@ -24,9 +24,9 @@ PORT=5035
 TOKEN_PRIVATE_KEY=__RANDOM_KEY_HERE__
 
 DB_HOST=localhost
-DB_USER=glowing-octo-guacamole
+DB_USER=guacamole
 DB_PASSWORD=__YOUR_PASSWORD_HERE__
-DB_DATABASE=glowingOctoGuacamole
+DB_DATABASE=guacamole
 ```
 
 # Launch the app for the first time
@@ -34,12 +34,12 @@ DB_DATABASE=glowingOctoGuacamole
 In `/server/`, launch the app for the first time using `pm2`
 
 ```bash
-$ pm2 start index.js --name glowing-octo-guacamole-prod
+$ pm2 start index.js --name guacamole
 ```
 
 # Serve the app
 
-You can access to the app with `VPS_IP:$POST`, or by setting up a proxy as [nginx](https://www.nginx.com/) in front of the app. This is our nginx configuration.
+You can access to the app with `VPS_IP:$PORT`, or by setting up a proxy as [nginx](https://www.nginx.com/) in front of the app. This is our nginx configuration.
 
 ```conf
 server {
@@ -103,7 +103,7 @@ fi
 # Assuming tag is newer than current tag
 
 echo "Beginning deployment for release \`$1\`"
-cd /home/glowing-octo-guacamole/glowing-octo-guacamole-prod/ || exit 1
+cd /var/www/guacamole/ || exit 1
 
 echo "Using Node v14"
 export NVM_DIR="$HOME/.nvm"
@@ -129,7 +129,7 @@ cd server || exit 1
 npm install --production || exit 1
 
 echo "Restarting production server"
-pm2 restart glowing-octo-guacamole-prod || exit 1
+pm2 restart guacamole || exit 1
 
 exit 0
 ```
