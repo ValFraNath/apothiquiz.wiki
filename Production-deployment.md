@@ -9,9 +9,9 @@
 On the VPS, create the database with:
 
 ```
-[mariadb]: CREATE USER 'guacamole'@'localhost' IDENTIFIED BY '__YOUR_PASSWORD_HERE__';
-[mariadb]: CREATE DATABASE guacamole;
-[mariadb]: GRANT ALL PRIVILEGES ON guacamole.* TO 'guacamole'@'localhost';
+[mariadb]: CREATE USER 'guacamoleUser'@'localhost' IDENTIFIED BY '__YOUR_PASSWORD_HERE__';
+[mariadb]: CREATE DATABASE guacamoleDb;
+[mariadb]: GRANT ALL PRIVILEGES ON guacamoleDb.* TO 'guacamoleUser'@'localhost';
 ```
 
 # Configure the server
@@ -24,9 +24,9 @@ PORT=5035
 TOKEN_PRIVATE_KEY=__RANDOM_KEY_HERE__
 
 DB_HOST=localhost
-DB_USER=guacamole
+DB_USER=guacamoleUser
 DB_PASSWORD=__YOUR_PASSWORD_HERE__
-DB_DATABASE=guacamole
+DB_DATABASE=guacamoleDb
 ```
 
 # Launch the app for the first time

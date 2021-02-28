@@ -13,7 +13,7 @@ This requires to have the [API repository](https://github.com/ValFraNath/guacamo
 
 ```
 $ ls -l MAIN_FOLDER
-glowing-octo-guacamole/
+guacamole/
 guacamole-api-docs/
 wiki/
 [... other files]
@@ -22,13 +22,13 @@ wiki/
 ## Create the database
 
 ```mariadb
-CREATE USER 'glowing-octo-guacamole'@'localhost' IDENTIFIED BY 'p@ssword';
-CREATE DATABASE glowingOctoGuacamoleDev;
-GRANT ALL PRIVILEGES ON glowingOctoGuacamoleDev.* TO 'glowing-octo-guacamole'@'localhost';
+[mariadb]: CREATE USER 'guacamoleUser'@'localhost' IDENTIFIED BY 'p@ssword';
+[mariadb]: CREATE DATABASE guacamoleDb;
+[mariadb]: GRANT ALL PRIVILEGES ON guacamoleDb.* TO 'guacamoleUser'@'localhost';
 
 # Also create the database for tests
-CREATE DATABASE gogTest;
-GRANT ALL PRIVILEGES ON gogTest.* TO 'glowing-octo-guacamole'@'localhost';
+CREATE DATABASE guacamoleTestDb;
+GRANT ALL PRIVILEGES ON guacamoleTestDb.* TO 'guacamoleUser'@'localhost';
 ```
 
 Insert test data in the database with the scripts in `./server/test/required_data/*.sql`. Note that the database is emptyied after each test.
