@@ -1,1 +1,1 @@
-Guacamole  ©
+Guacamole, by Nathanaël Houn, Valentin Perignon & François Poguet
