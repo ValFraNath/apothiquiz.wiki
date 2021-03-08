@@ -9,7 +9,7 @@
 
 We use some githooks to automate some tasks: format & lint code, run tests, update API documentation.
 Install them in your local repository with `./githooks/setup-hooks.sh`.
-This requires to have the [API repository](https://github.com/ValFraNath/guacamole-api-docs) cloned next to the main repository
+This requires to have the [API docs repository](https://github.com/ValFraNath/guacamole-api-docs) cloned next to the main repository
 
 ```
 $ ls -l MAIN_FOLDER
@@ -31,7 +31,7 @@ CREATE DATABASE guacamoleTestDb;
 GRANT ALL PRIVILEGES ON guacamoleTestDb.* TO 'guacamoleUser'@'localhost';
 ```
 
-Insert test data in the database with the scripts in `./server/test/required_data/*.sql`. Note that the database is emptyied after each test.
+Insert test data in the database with the scripts in `./server/test/required_data/*.sql`. Note that the database is emptyied after each test (it's why we use a different database for them).
 
 ## Run development server
 
