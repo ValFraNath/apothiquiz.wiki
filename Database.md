@@ -18,7 +18,7 @@ _version 2021-01-16_
 
 ---
 
-# How to update the database
+# How to update the database schema
 
 1. Add the new version in the `versions` array in `/server/db/database.js`
 2. Add the update SQL script in the `/server/db/updates/` directory, following the naming convention : `db_YYYYMMDD_to_YYYYMMDD.sql`
