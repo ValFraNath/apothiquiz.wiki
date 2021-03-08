@@ -3,10 +3,11 @@
 - nodeJS > v14
 - mariadb > v10.4
 - `pm2`
+- Currently, the distribution is made through `git`, but a better way could be found of installing this app in the future! 
 
 # Create the database
 
-On the VPS, create the database with:
+On the host machine, create the database with:
 
 ```
 [mariadb]: CREATE USER 'guacamoleUser'@'localhost' IDENTIFIED BY '__YOUR_PASSWORD_HERE__';
@@ -39,7 +40,7 @@ $ pm2 start index.js --name guacamole
 
 # Serve the app
 
-You can access to the app with `VPS_IP:$PORT`, or by setting up a proxy as [nginx](https://www.nginx.com/) in front of the app. Here is an example of a nginx configuration, which serves the app without using the node server.
+You can access to the app with `HOST_MACHINE_IP:$PORT`, or by setting up a proxy as [nginx](https://www.nginx.com/) in front of the app. Here is an example of a nginx configuration, which serves the app without using the node server.
 
 Add this config in `/etc/nginx/sites-available/guacamole`:
 
