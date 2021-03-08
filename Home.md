@@ -8,9 +8,9 @@ Welcome to the **Guacamole** wiki 🥝 !
     So we used the wonderful "random name" option of Github, and now we are Guacamolers!
 </details>
 
-- [Coding conventions & repository guidelines](./Coding-conventions-&-Repository-guidelines.md)
+- [Coding conventions & repository guidelines](./Coding-conventions-&-Repository-guidelines)
 - [API Documentation](https://valfranath.github.io/guacamole-api-docs/)
-- [Developer setup](./Developer-setup.md)
-- [Production deployment](./Production-deployment.md)
-- [Database](./Database.md)
-- [Question generator](./Question-generator.md)
+- [Developer setup](./Developer-setup)
+- [Production deployment](./Production-deployment)
+- [Database](./Database)
+- [Question generator](./Question-generator)
