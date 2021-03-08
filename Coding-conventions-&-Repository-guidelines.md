@@ -2,13 +2,14 @@
 
 The _main_ branch of this repository is `main` _(see [why we don't use `master`](https://github.com/github/renaming#renaming-the-default-branch-from-master))_, and it contains the latest functional code. It is continuously deployed to [beta.guacamole.nathanaelhoun.fr](https://beta.guacamole.nathanaelhoun.fr).
 
-Each time we want to do a release, we create a Github release and fill here the changelog. The release is then deployed [here](https://guacamole.nathanaelhoun.fr).
+Each time we want to do a release, we create a Github release and fill the changelog there. The release is then deployed [here](https://guacamole.nathanaelhoun.fr).
 
 Developement (both bug fixes and new features) Pull Request are made against `main`. They must match several criteria before being merged:
 
-- Pass the `Build and test` CI job, with node v14, which also checks for linting issues
+- Pass the Github CI worflows, with node v14, which run tests, ensure that the app still builds, and also checks for linting issues
 - Check that images are compressed with the [`CalibreApp Image Action`](https://github.com/marketplace/actions/image-actions)
 - Be reviewed by at least one developer
+- The PR must have a proper (read descriptive) title, because it will be the title of the merged commit
 
 # Releases
 
