@@ -22,7 +22,8 @@ After cloning the repository into something like `/var/www/`, create the `/serve
 ```env
 PORT=5035
 
-TOKEN_PRIVATE_KEY=__RANDOM_KEY_HERE__
+ACCESS_TOKEN_KEY=__ACCESS_TMP__
+REFRESH_TOKEN_KEY=__REFRESH_TMP__
 
 DB_HOST=localhost
 DB_USER=guacamoleUser
