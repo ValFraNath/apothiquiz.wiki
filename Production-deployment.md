@@ -82,6 +82,7 @@ And then activate it:
 # ln -s /etc/nginx/sites-available/guacamole /etc/nginx/sites-enabled/
 # nginx -t # (checks the configuration)
 # systemctl reload nginx
+```
 
 You'll have to setup HTTPS/SSL to allow the PWA functionality, and to secure the credential exchanges and [increase the app speed](https://www.httpvshttps.com/).
 You can do it with [Cerbot](https://certbot.eff.org/). After installing it, you can just run:
