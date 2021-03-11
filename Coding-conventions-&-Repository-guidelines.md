@@ -1,8 +1,8 @@
 # Github Repository Guidelines
 
-The _main_ branch of this repository is `main` _(see [why we don't use `master`](https://github.com/github/renaming#renaming-the-default-branch-from-master))_, and it contains the latest functional code. It is continuously deployed to [beta.guacamole.nathanaelhoun.fr](https://beta.guacamole.nathanaelhoun.fr).
+The _main_ branch of this repository is `main` (see [why we don't use `master`](https://github.com/github/renaming#renaming-the-default-branch-from-master)), and it contains the latest functional code. It is continuously deployed to [guacamole.valentin-perignon.fr](https://guacamole.valentin-perignon.fr).
 
-Each time we want to do a release, we create a Github release and fill the changelog there. The release is then deployed [here](https://guacamole.nathanaelhoun.fr).
+<!-- Each time we want to do a release, we create a Github release and fill the changelog there. The release is then deployed [here](https://guacamole.nathanaelhoun.fr). -->
 
 Developement (both bug fixes and new features) Pull Request are made against `main`. They must match several criteria before being merged:
 
@@ -13,7 +13,7 @@ Developement (both bug fixes and new features) Pull Request are made against `ma
 
 # Releases
 
-We try to follow the [semantic versioning](https://semver.org) version scheme. Releases and changelog can be found in [our Github Releases](https://github.com/nathanaelhoun/guacamole/releases).
+We try to follow the [semantic versioning](https://semver.org) version scheme. Releases and changelog can be found in [our Github Releases](https://github.com/ValFraNath/guacamole/releases).
 
 # Coding conventions
 
