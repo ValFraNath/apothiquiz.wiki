@@ -37,3 +37,8 @@ Insert test data in the database with the scripts in `./server/test/required_dat
 
 You can use [`nodemon`](https://nodemon.io/) to auto-reload the server on changes.
 For the client, use `npm run start` to start the Create-React-App script, which is watching the changes by default
+
+## Load testing
+
+Use `npm run test:generate-data <number-of-users> <number-of-duels>` to generate fake data in your dev database.
+It take approximately 10 minutes for 300 users and 3000 rounds (the default settings).
