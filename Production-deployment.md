@@ -17,7 +17,7 @@ On the host machine, create the database with:
 
 # Configure the server
 
-After cloning the repository into something like `/var/www/`, create the `/server/.env` configuration file, and put these informations:
+After cloning the repository into something like `/var/www/`, create the `/server/.env` configuration file, and fill the following informations. You can use `openssl rand -base64 64` to generate a random key.
 
 ```env
 PORT=5035
