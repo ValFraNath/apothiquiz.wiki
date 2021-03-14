@@ -18,3 +18,5 @@ The format of the questions is always the same (`type`, `subject`, `answers` & `
 | 8    | Which molecule has this indication ?       | An indication  | 4 molecules    |
 | 9    | Which molecule has this side effect ?      | A side effect  | 4 molecules    |
 | 10   | Which molecule has this interaction ?      | An interaction | 4 molecules    |
+| 11   | Which molecule has this chemical structure ? | A chemical structure | 4 molecules    |
+| 12   | what chemical structure does this molecule have ? | A molecule | 4 chemical structures    |
