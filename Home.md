@@ -8,7 +8,7 @@ Welcome to the **Guacamole** wiki 🥝 !
     So we used the wonderful "random name" option of Github, and now we are Guacamolers!
 </details>
 
-**Download the [./resources/admin_guide.pdf](administrator guide)**
+**Download the [administrator guide](./ressources/admin_guide.pdf)**
 
 - [Coding conventions & repository guidelines](./Coding-conventions-&-Repository-guidelines)
 - [API Documentation](https://valfranath.github.io/guacamole-api-docs/)
