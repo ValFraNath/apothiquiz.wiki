@@ -23,7 +23,9 @@ git push origin new_branch_name # push the branch to the github repository
 ```
 #### Create the branch Pull Request
 
-
+- Go on the github repository
+- Create the new Pull Request with `base : main` & `compare : new_branch_name` 
+( If you recently push from the branch, github will offer you to create the PR automatically)
 # Releases
 
 We try to follow the [semantic versioning](https://semver.org) version scheme. Releases and changelog can be found in [our Github Releases](https://github.com/ValFraNath/guacamole/releases).
