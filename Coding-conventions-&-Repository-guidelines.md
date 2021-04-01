@@ -24,3 +24,12 @@ We use the almost [default Prettier configuration](https://prettier.io/docs/en/o
 ## SASS
 
 We follow the [Sass Pattern 7-1](https://gist.github.com/rveitch/84cea9650092119527bc).
+
+## Server tests
+
+On the server side, we are used to adding tests for each new feature of code changes. 
+This allows you to maintain control over the completed features.
+
+
+The tests are separated into several files, but more precisely into several `describe` blocks. 
+It is important to keep all these blocks independent, in particular, the order of execution should not influence the correct functioning of the tests. Thus, in these blocks, one or more `before` could be used to put the database in the expected state for the following tests.
