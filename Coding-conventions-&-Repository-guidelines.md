@@ -48,3 +48,9 @@ This allows you to maintain control over the completed features.
 
 The tests are separated into several files, but more precisely into several `describe` blocks. 
 It is important to keep all these blocks independent, in particular, the order of execution should not influence the correct functioning of the tests. Thus, in these blocks, one or more `before` could be used to put the database in the expected state for the following tests.
+
+### Why does this test fail ? 
+If after a modification an existing test fails, there can be several reasons :
+- The test is bad : Possible, but not really likely, you should never delete a test, so think more about it.
+- The timeout exceeded : the tests have a maximum timeout to avoid too long waits, if the test is long, you can increase the timeout (Be careful, an exceeded timeout may mask an error).
+- Your new code introduces a bug : most likely, check for errors and modify your code until all tests pass.
