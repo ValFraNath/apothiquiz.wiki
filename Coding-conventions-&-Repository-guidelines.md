@@ -42,7 +42,7 @@ We follow the [Sass Pattern 7-1](https://gist.github.com/rveitch/84cea9650092119
 
 ## Server tests
 
-On the server side, we are used to adding tests for each new feature of code changes. 
+On the server side, we are used to adding tests for each new feature or code changes. 
 This allows you to maintain control over the completed features.
 
 
