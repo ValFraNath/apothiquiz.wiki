@@ -11,6 +11,19 @@ Developement (both bug fixes and new features) Pull Request are made against `ma
 - Be reviewed by at least one developer
 - The PR must have a proper (read descriptive) title, because it will be the title of the merged commit
 
+### Pull Request helper
+
+#### Create a new branch
+```bash
+git checkout main # go to the main branch
+git pull origin main # make sure the branch is up to date
+git checkout -b new_branch_name # create the new branch
+# ... Write & commit some code
+git push origin new_branch_name # push the branch to the github repository
+```
+#### Create the branch Pull Request
+
+
 # Releases
 
 We try to follow the [semantic versioning](https://semver.org) version scheme. Releases and changelog can be found in [our Github Releases](https://github.com/ValFraNath/guacamole/releases).
