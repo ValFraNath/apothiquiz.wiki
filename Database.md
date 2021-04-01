@@ -1,23 +1,3 @@
--   [Update script template](#update-script-template)
-
-# UML Diagram
-
-_version 2021-01-16_
-
-![Database diagram](./ressources/DbDiagram.png)
-
----
-
-# Database changelog
-
-| Version    | Changes                                                          |
-| ---------- | ---------------------------------------------------------------- |
-| 2021-01-08 | New schema for molecules & properties                            |
-| 2021-01-14 | Update the user table to store avatar                            |
-| 2021-01-16 | `category` and `property` become `property` and `property_value` |
-
----
-
 # How to update the database schema
 
 1. Add the new version in the `versions` array in `/server/db/database.js`
