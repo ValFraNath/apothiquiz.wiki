@@ -22,11 +22,12 @@ wiki/
 ## Create the database
 
 ```mariadb
-[mariadb]: CREATE USER 'guacamoleUser'@'localhost' IDENTIFIED BY 'p@ssword';
-[mariadb]: CREATE DATABASE guacamoleDb;
-[mariadb]: GRANT ALL PRIVILEGES ON guacamoleDb.* TO 'guacamoleUser'@'localhost';
-
-# Also create the database for tests
+# Create the guacamole user
+CREATE USER 'guacamoleUser'@'localhost' IDENTIFIED BY 'p@ssword';
+# Create the database
+CREATE DATABASE guacamoleDb;
+GRANT ALL PRIVILEGES ON guacamoleDb.* TO 'guacamoleUser'@'localhost';
+# Create the database for tests
 CREATE DATABASE guacamoleTestDb;
 GRANT ALL PRIVILEGES ON guacamoleTestDb.* TO 'guacamoleUser'@'localhost';
 ```
