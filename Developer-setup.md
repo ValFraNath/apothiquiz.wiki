@@ -4,7 +4,7 @@
 - [MariaDB](https://mariadb.org/) > v10.4
 - Git
 - Bash (or equivalent) to run the git hooks
-- A [`.env` file](s) with all the mandatory variables
+- A [`.env` file](#set-the-env) with all the mandatory variables
 
 ## Git hooks
 
@@ -40,7 +40,20 @@ Insert test data in the database with the scripts in `./server/test/required_dat
 The `.env` is a file containing all the environment variables required to run the server.
 It must be in the `server/` directory.
 See below the template of the required `.env` file
+```.env
+# Database
+DB_HOST=localhost
+DB_USER=guacamoleUser
+DB_PASSWORD=p@ssword
+DB_DATABASE=guacamoleDb
+DB_DATABASE_TEST=guacamoleTestDb
 
+# Token private keys : for production, these keys must be a random hash !
+# https://www.random.org/passwords/?num=5&len=24&format=html&rnd=new
+ACCESS_TOKEN_KEY=ACCESS_TMP 
+REFRESH_TOKEN_KEY=REFRESH_TMP
+
+```
 
 ## Run development server
 
