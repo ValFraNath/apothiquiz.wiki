@@ -8,8 +8,8 @@
 
 ## Git hooks
 
-We use some githooks to automate some tasks: format & lint code, run tests, update API documentation.
-Install them in your local repository with `./githooks/setup-hooks.sh`.
+We use some githooks to automate some tasks: format & lint code, update API documentation.
+Install them in your local repository with `./githooks/setup-hooks.sh` (you can  remove the created simlinks in your local repository if they annoy you).
 This requires to have the [API docs repository](https://github.com/ValFraNath/guacamole-api-docs) cloned next to the main repository
 
 ```bash
