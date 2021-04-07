@@ -31,6 +31,12 @@ DB_PASSWORD=__YOUR_PASSWORD_HERE__
 DB_DATABASE=guacamoleDb
 ```
 
+## Install dependencies and compile the client
+
+Run `npm install` (or `npm i`) in both `server/` and `client/` directories to install all dependencies with `npm`.
+
+Then run `npm run build` in `client/` to compile the React client.
+
 # Launch the app for the first time
 
 In `/server/`, launch the app for the first time using `pm2`
