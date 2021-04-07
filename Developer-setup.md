@@ -55,6 +55,10 @@ REFRESH_TOKEN_KEY=REFRESH_TMP
 
 ```
 
+## Install Node.js dependencies
+
+Run `npm install` (or `npm i`) in both `server/` and `client/` directories to install all dependencies with `npm`.
+
 ## Run development server
 
 You can use [`nodemon`](https://nodemon.io/) to auto-reload the server on changes.
