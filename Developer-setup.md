@@ -43,13 +43,13 @@ See below the template of the required `.env` file
 ```.env
 # Database
 DB_HOST=localhost
-DB_USER=guacamoleUser
+DB_USER=apothiquizUser
 DB_PASSWORD=p@ssword
-DB_DATABASE=guacamoleDb
-DB_DATABASE_TEST=guacamoleTestDb
+DB_DATABASE=apothiquizDb
+DB_DATABASE_TEST=apothiquizTestDb
 
 # Token private keys : for production, these keys must be a random hash !
-# https://www.random.org/passwords/?num=5&len=24&format=html&rnd=new
+# https://www.random.org/passwords/?num=5&len=24&format=html&rnd=new or `openssl rand -base64 32`
 ACCESS_TOKEN_KEY=ACCESS_TMP 
 REFRESH_TOKEN_KEY=REFRESH_TMP
 
