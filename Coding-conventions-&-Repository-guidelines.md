@@ -2,8 +2,6 @@
 
 The _main_ branch of this repository is `main` (see [why we don't use `master`](https://github.com/github/renaming#renaming-the-default-branch-from-master)), and it contains the latest functional code. It is continuously deployed to [guacamole.valentin-perignon.fr](https://guacamole.valentin-perignon.fr).
 
-<!-- Each time we want to do a release, we create a Github release and fill the changelog there. The release is then deployed [here](https://guacamole.nathanaelhoun.fr). -->
-
 Developement (both bug fixes and new features) Pull Request are made against `main`. They must match several criteria before being merged:
 
 - Pass the Github CI worflows, with node v14, which run tests, ensure that the app still builds, and also checks for linting issues
@@ -28,7 +26,7 @@ git push origin new_branch_name # push the branch to the github repository
 ( If you recently push from the branch, github will offer you to create the PR automatically)
 # Releases
 
-We try to follow the [semantic versioning](https://semver.org) version scheme. Releases and changelog can be found in [our Github Releases](https://github.com/ValFraNath/guacamole/releases).
+We try to follow the [semantic versioning](https://semver.org) version scheme. Releases and changelog can be found in [our Github Releases](https://github.com/ValFraNath/apothiquiz/releases).
 
 # Coding conventions
 

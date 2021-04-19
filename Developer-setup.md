@@ -10,28 +10,28 @@
 
 We use some githooks to automate some tasks: format & lint code, update API documentation.
 Install them in your local repository with `./githooks/setup-hooks.sh` (you can  remove the created simlinks in your local repository if they annoy you).
-This requires to have the [API docs repository](https://github.com/ValFraNath/guacamole-api-docs) cloned next to the main repository
+This requires to have the [API docs repository](https://github.com/ValFraNath/apothiquiz-api-docs) cloned next to the main repository
 
 ```bash
 $ ls -l MAIN_FOLDER
-guacamole/
-guacamole-api-docs/
+apothiquiz/
+apothiquiz-api-docs/
 wiki/
 [... other files]
 ```
 ## Create the database
 
 ```sql
-# Create the guacamole user
-CREATE USER 'guacamoleUser'@'localhost' IDENTIFIED BY 'p@ssword';
+# Create the apothiquiz user
+CREATE USER 'apothiquizUser'@'localhost' IDENTIFIED BY 'p@ssword';
 
 # Create the database
-CREATE DATABASE guacamoleDb;
-GRANT ALL PRIVILEGES ON guacamoleDb.* TO 'guacamoleUser'@'localhost';
+CREATE DATABASE apothiquizDb;
+GRANT ALL PRIVILEGES ON apothiquizDb.* TO 'apothiquizUser'@'localhost';
 
 -- Create the database for tests
-CREATE DATABASE guacamoleTestDb;
-GRANT ALL PRIVILEGES ON guacamoleTestDb.* TO 'guacamoleUser'@'localhost';
+CREATE DATABASE apothiquizTestDb;
+GRANT ALL PRIVILEGES ON apothiquizTestDb.* TO 'apothiquizUser'@'localhost';
 ```
 
 Insert test data in the database with the scripts in `./server/test/required_data/*.sql`. Note that the database is emptyied after each test (it's why we use a different database for them).

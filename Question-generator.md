@@ -1,6 +1,6 @@
 # Random question generation system
 
-The `question` API [endpoint](https://valfranath.github.io/guacamole-api-docs/#api-Question-GetRandomQuestion) allows you to generate a random question of a given type.
+The `question` API [endpoint](https://valfranath.github.io/apothiquiz-api-docs/#api-Question-GetRandomQuestion) allows you to generate a random question of a given type.
 
 The format of the questions is always the same (`type`, `subject`, `answers` & `goodAnswer`), it's the type that allows the question to be interpreted correctly.
 

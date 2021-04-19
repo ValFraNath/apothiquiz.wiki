@@ -10,9 +10,9 @@
 On the host machine, create the database with:
 
 ```
-[mariadb]: CREATE USER 'guacamoleUser'@'localhost' IDENTIFIED BY '__YOUR_PASSWORD_HERE__';
-[mariadb]: CREATE DATABASE guacamoleDb;
-[mariadb]: GRANT ALL PRIVILEGES ON guacamoleDb.* TO 'guacamoleUser'@'localhost';
+[mariadb]: CREATE USER 'apothiquizUser'@'localhost' IDENTIFIED BY '__YOUR_PASSWORD_HERE__';
+[mariadb]: CREATE DATABASE apothiquizDb;
+[mariadb]: GRANT ALL PRIVILEGES ON apothiquizDb.* TO 'apothiquizUser'@'localhost';
 ```
 
 # Configure the server
@@ -26,9 +26,9 @@ ACCESS_TOKEN_KEY=__ACCESS_TMP__
 REFRESH_TOKEN_KEY=__REFRESH_TMP__
 
 DB_HOST=localhost
-DB_USER=guacamoleUser
+DB_USER=apothiquizUser
 DB_PASSWORD=__YOUR_PASSWORD_HERE__
-DB_DATABASE=guacamoleDb
+DB_DATABASE=apothiquizDb
 ```
 
 ## Install dependencies and compile the client
@@ -42,14 +42,14 @@ Then run `npm run build` in `client/` to compile the React client.
 In `/server/`, launch the app for the first time using `pm2`
 
 ```bash
-$ pm2 start index.js --name guacamole
+$ pm2 start index.js --name apothiquiz
 ```
 
 # Serve the app
 
 You can access to the app with `HOST_MACHINE_IP:$PORT`, or by setting up a proxy as [nginx](https://www.nginx.com/) in front of the app. Here is an example of a nginx configuration, which serves the app without using the node server.
 
-Add this config in `/etc/nginx/sites-available/guacamole`:
+Add this config in `/etc/nginx/sites-available/apothiquiz`:
 
 ```conf
 server {
@@ -58,7 +58,7 @@ server {
     charset utf-8;
     client_max_body_size 50M;
 
-    root /var/www/guacamole/client/build;
+    root /var/www/apothiquiz/client/build;
 
     location / {
         index index.html;
@@ -85,7 +85,7 @@ server {
 
 And then activate it:
 ```bash
-# ln -s /etc/nginx/sites-available/guacamole /etc/nginx/sites-enabled/
+# ln -s /etc/nginx/sites-available/apothiquiz /etc/nginx/sites-enabled/
 # nginx -t # (checks the configuration)
 # systemctl reload nginx
 ```
@@ -120,7 +120,7 @@ fi
 # Assuming tag is newer than current tag
 
 echo "Beginning deployment for release \`$1\`"
-cd /var/www/guacamole/ || exit 1
+cd /var/www/apothiquiz/ || exit 1
 
 echo "Using Node v14"
 export NVM_DIR="$HOME/.nvm"
@@ -146,7 +146,7 @@ cd server || exit 1
 npm install --production || exit 1
 
 echo "Restarting production server"
-pm2 restart guacamole || exit 1
+pm2 restart apothiquiz || exit 1
 
 exit 0
 ```

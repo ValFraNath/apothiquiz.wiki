@@ -1,1 +1,1 @@
-Guacamole, by Nathanaël Houn, Valentin Perignon & François Poguet
+Apothiquiz, by Éros Albérola, Nathanaël Houn, Valentin Perignon & François Poguet
