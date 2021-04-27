@@ -29,6 +29,9 @@ DB_HOST=localhost
 DB_USER=apothiquizUser
 DB_PASSWORD=__YOUR_PASSWORD_HERE__
 DB_DATABASE=apothiquizDb
+
+LDAP_URL='ldap://ldap.univ-fcomte.fr'
+LDAP_DOMAIN='ou=people,dc=univ-fcomte,dc=fr'
 ```
 
 ## Install dependencies and compile the client
