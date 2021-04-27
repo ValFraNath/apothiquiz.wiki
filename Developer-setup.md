@@ -53,6 +53,9 @@ DB_DATABASE_TEST=apothiquizTestDb
 ACCESS_TOKEN_KEY=ACCESS_TMP 
 REFRESH_TOKEN_KEY=REFRESH_TMP
 
+LDAP_URL='ldap://ldap.univ-fcomte.fr'
+LDAP_DOMAIN='ou=people,dc=univ-fcomte,dc=fr'
+
 ```
 
 ## Install Node.js dependencies
