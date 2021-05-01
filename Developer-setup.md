@@ -37,7 +37,7 @@ GRANT ALL PRIVILEGES ON apothiquizTestDb.* TO 'apothiquizUser'@'localhost';
 Insert test data in the database with the scripts in `./server/test/required_data/*.sql`. Note that the database is emptyied after each test (it's why we use a different database for them).
 
 ## Set the `.env`
-The `.env` is a file containing all the environment variables required to run the server.
+The `.env` is a file containing all the environment variables required to run the server, [specific to your environment](https://12factor.net/config).
 It must be in the `server/` directory.
 See below the template of the required `.env` file
 ```.env
