@@ -51,10 +51,10 @@ LDAP_DOMAIN='ou=people,dc=univ-fcomte,dc=fr'
 Docker allows to keep the same NodeJS and MariaDB easily, without interfering with the rest of your machine.
 
 1. Install [`docker`](https://docs.docker.com/get-docker/) and [`docker-compose`](https://docs.docker.com/compose/install/) on your computer
-2. Launch all the services with `docker-compose up --detach` within the cloned repository
+2. Launch all the services with `docker-compose up` within the cloned repository
 3. Access the dev version at `http://localhost:3000`
-4. (optional) Seed some molecules in the database by running the command `docker-compose exec -T mariadb_db mariadb -proot apothiquizDb < ./server/test/required-data/molecules.sql`
-5. Shutdown the services with `docker-compose down`
+4. (optional) Seed some molecules in the database by running in another terminal `docker-compose exec -T mariadb_db mariadb -proot apothiquizDb < ./server/test/required-data/molecules.sql`
+5. Shutdown the services with ctrl+c and then `docker-compose down`
 
 ## Dev environment using plain MariaDB, NodeJS and npm
 
