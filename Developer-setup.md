@@ -23,7 +23,10 @@ wiki/
 ## Set the `.env`
 The `.env` is a file containing all the environment variables required to run the server, [specific to your environment](https://12factor.net/config).
 It must be in the `server/` directory.
-See below the template of the required `.env` file
+
+<details>
+<summary><code>.env</code> example content</summary>
+
 ```.env
 # Database
 DB_HOST=localhost
@@ -41,6 +44,7 @@ REFRESH_TOKEN_KEY=REFRESH_TMP
 LDAP_URL='ldap://ldap.univ-fcomte.fr'
 LDAP_DOMAIN='ou=people,dc=univ-fcomte,dc=fr'
 ```
+</details>
 
 ## Dev environment using Docker (recommended)
 
