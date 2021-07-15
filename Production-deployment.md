@@ -1,11 +1,45 @@
-# Requirements
+## Deploy with Docker Compose (recommended)
+
+1. Install [`docker`](https://docs.docker.com/get-docker/) and [`docker-compose`](https://docs.docker.com/compose/install/) on your computer
+2. Copy the [production `docker-compose.yml` file](https://github.com/ValFraNath/apothiquiz/blob/main/docker-compose.prod.yml) to your machine.
+3. Change the values between underscores (`__YOUR_PASSWORD_HERE__`, `__ACCESS_TMP__` and `__REFRESH_TMP__`) in the Dockerfile with your values.
+   You can use `openssl rand -base64 64` to generate random keys.
+4. Launch the app with `docker-compose up --detach`.
+   The app should now be accessible on the port `61100` (default) on your server.
+5. Setup your server entrypoint (for example, `nginx`) to proxy requests from `app.domain.tld` to your docker-container.
+
+   ```nginx
+   server {
+
+    server_name app.domain.tld;
+
+    location / {
+        # Adapt this to your configuration (port, subdirectory)
+        proxy_pass  http://127.0.0.1:8081;
+    }
+   ```
+
+6. Setup HTTPS/SSL to allow the PWA functionality, secure the credential exchanges and [increase the app speed](https://www.httpvshttps.com/).
+   You can do it with [Cerbot](https://certbot.eff.org/).
+   After installing it, you can just run (if you use `nginx` as a proxy):
+   ```
+   # certbot --nginx
+   # systemctl reload nginx
+   ```
+   It will update the nginx config and automatically redirect http to https!
+
+## Bare install on Ubuntu Linux
+
+### Requirements
 
 - nodeJS > v14
 - mariadb > v10.4
 - `pm2`
-- Currently, the distribution is made through `git`, but a better way could be found of installing this app in the future! 
 
-# Create the database
+<details>
+<summary>Click to see instructions</summary>
+
+### Create the database
 
 On the host machine, create the database with:
 
@@ -15,7 +49,7 @@ On the host machine, create the database with:
 [mariadb]: GRANT ALL PRIVILEGES ON apothiquizDb.* TO 'apothiquizUser'@'localhost';
 ```
 
-# Configure the server
+### Configure the server
 
 After cloning the repository into something like `/var/www/`, create the `/server/.env` configuration file, and fill the following informations. You can use `openssl rand -base64 64` to generate a random key.
 
@@ -34,13 +68,13 @@ LDAP_URL='ldap://ldap.univ-fcomte.fr'
 LDAP_DOMAIN='ou=people,dc=univ-fcomte,dc=fr'
 ```
 
-## Install dependencies and compile the client
+#### Install dependencies and compile the client
 
 Run `npm install` (or `npm i`) in both `server/` and `client/` directories to install all dependencies with `npm`.
 
 Then run `npm run build` in `client/` to compile the React client.
 
-# Launch the app for the first time
+### Launch the app for the first time
 
 In `/server/`, launch the app for the first time using `pm2`
 
@@ -48,7 +82,7 @@ In `/server/`, launch the app for the first time using `pm2`
 $ pm2 start index.js --name apothiquiz
 ```
 
-# Serve the app
+### Serve the app
 
 You can access to the app with `HOST_MACHINE_IP:$PORT`, or by setting up a proxy as [nginx](https://www.nginx.com/) in front of the app. Here is an example of a nginx configuration, which serves the app without using the node server.
 
@@ -87,6 +121,7 @@ server {
 ```
 
 And then activate it:
+
 ```bash
 # ln -s /etc/nginx/sites-available/apothiquiz /etc/nginx/sites-enabled/
 # nginx -t # (checks the configuration)
@@ -103,9 +138,9 @@ You can do it with [Cerbot](https://certbot.eff.org/). After installing it, you 
 
 It will update the nginx config and automatically redirect http to https!
 
-# Script to update and restart
+### Script to update and restart
 
-This script should be called each time a new Github release is published.
+This script may be called each time a new Github release is published.
 
 ```bash
 #!/bin/bash
@@ -153,3 +188,5 @@ pm2 restart apothiquiz || exit 1
 
 exit 0
 ```
+
+</details>
