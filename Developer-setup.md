@@ -19,22 +19,6 @@ apothiquiz-api-docs/
 wiki/
 [... other files]
 ```
-## Create the database
-
-```sql
-# Create the apothiquiz user
-CREATE USER 'apothiquizUser'@'localhost' IDENTIFIED BY 'p@ssword';
-
-# Create the database
-CREATE DATABASE apothiquizDb;
-GRANT ALL PRIVILEGES ON apothiquizDb.* TO 'apothiquizUser'@'localhost';
-
--- Create the database for tests
-CREATE DATABASE apothiquizTestDb;
-GRANT ALL PRIVILEGES ON apothiquizTestDb.* TO 'apothiquizUser'@'localhost';
-```
-
-Insert test data in the database with the scripts in `./server/test/required_data/*.sql`. Note that the database is emptyied after each test (it's why we use a different database for them).
 
 ## Set the `.env`
 The `.env` is a file containing all the environment variables required to run the server, [specific to your environment](https://12factor.net/config).
@@ -56,17 +40,46 @@ REFRESH_TOKEN_KEY=REFRESH_TMP
 #LDAP AUTH
 LDAP_URL='ldap://ldap.univ-fcomte.fr'
 LDAP_DOMAIN='ou=people,dc=univ-fcomte,dc=fr'
-
 ```
 
-## Install Node.js dependencies
+## Dev environment using Docker (recommended)
+
+1. Install [`docker`](https://docs.docker.com/get-docker/) and [`docker-compose`](https://docs.docker.com/compose/install/) on your computer
+2. Launch all the services with `docker-compose up` within the cloned repository
+3. Access the dev version at `http://localhost:3000`
+
+## Dev environment using plain MariaDB, NodeJS and npm
+
+<details>
+<summary>Click to see instructions</summary>
+
+### Create the database
+
+```sql
+# Create the apothiquiz user
+CREATE USER 'apothiquizUser'@'localhost' IDENTIFIED BY 'p@ssword';
+
+# Create the database
+CREATE DATABASE apothiquizDb;
+GRANT ALL PRIVILEGES ON apothiquizDb.* TO 'apothiquizUser'@'localhost';
+
+-- Create the database for tests
+CREATE DATABASE apothiquizTestDb;
+GRANT ALL PRIVILEGES ON apothiquizTestDb.* TO 'apothiquizUser'@'localhost';
+```
+
+Insert test data in the database with the scripts in `./server/test/required_data/*.sql`. Note that the database is emptyied after each test (it's why we use a different database for them).
+
+### Install Node.js dependencies
 
 Run `npm install` (or `npm i`) in both `server/` and `client/` directories to install all dependencies with `npm`.
 
-## Run development server
+### Run development server
 
 You can use [`nodemon`](https://nodemon.io/) to auto-reload the server on changes.
 For the client, use `npm run start` to start the Create-React-App script, which is watching the changes by default
+
+</details>
 
 ## Load testing
 
