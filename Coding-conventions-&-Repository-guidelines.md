@@ -12,6 +12,7 @@ Developement (both bug fixes and new features) Pull Request are made against `ma
 ### Pull Request helper
 
 #### Create a new branch
+
 ```bash
 git checkout main # go to the main branch
 git pull origin main # make sure the branch is up to date
@@ -19,11 +20,13 @@ git checkout -b new_branch_name # create the new branch
 # ... Write & commit some code
 git push origin new_branch_name # push the branch to the github repository
 ```
+
 #### Create the branch Pull Request
 
-- Go on the github repository
-- Create the new Pull Request with `base : main` & `compare : new_branch_name` 
-( If you recently push from the branch, github will offer you to create the PR automatically)
+- Go on the GitHub repository
+- Create the new Pull Request with `base : main` & `compare : new_branch_name`
+  ( If you recently push from the branch, GitHub will offer you to create the PR automatically)
+
 # Releases
 
 We try to follow the [semantic versioning](https://semver.org) version scheme. Releases and changelog can be found in [our Github Releases](https://github.com/ValFraNath/apothiquiz/releases).
@@ -40,15 +43,16 @@ We follow the [Sass Pattern 7-1](https://gist.github.com/rveitch/84cea9650092119
 
 ## Server tests
 
-On the server side, we are used to adding tests for each new feature or code changes. 
+On the server side, we are used to adding tests for each new feature or code changes.
 This allows you to maintain control over the completed features.
 
-
-The tests are separated into several files, but more precisely into several `describe` blocks. 
+The tests are separated into several files, but more precisely into several `describe` blocks.
 It is important to keep all these blocks independent, in particular, the order of execution should not influence the correct functioning of the tests. Thus, in these blocks, one or more `before` could be used to put the database in the expected state for the following tests.
 
-### Why does this test fail ? 
+### Why does this test fail ?
+
 If after a modification an existing test fails, there can be several reasons :
+
 - The test is bad : Possible, but not really likely, you should never delete a test, so think more about it.
 - The timeout exceeded : the tests have a maximum timeout to avoid too long waits, if the test is long, you can increase the timeout (Be careful, an exceeded timeout may mask an error).
 - Your new code introduces a bug : most likely, check for errors and modify your code until all tests pass.

@@ -1,16 +1,15 @@
 ## Requirements
 
 - [NodeJS](https://nodejs.org/en/) (at least > v14)
-- [MariaDB](https://mariadb.org/) > v10.4
-- Git
+- [Docker](https://docs.docker.com/get-docker/) and [docker-compose](https://docs.docker.com/compose/install/)
 - Bash (or equivalent) to run the git hooks
-- A [`.env` file](#set-the-env) with all the mandatory variables
+- Git (of course)
 
 ## Git hooks
 
 We use some githooks to automate some tasks: format & lint code, update API documentation.
-Install them in your local repository with `./githooks/setup-hooks.sh` (you can  remove the created simlinks in your local repository if they annoy you).
-This requires to have the [API docs repository](https://github.com/ValFraNath/apothiquiz-api-docs) cloned next to the main repository
+Install them in your local repository by running `./githooks/setup-hooks.sh` (you can remove the created symlinks created in `.git/hooks/` in your local repository if they annoy you).
+This requires to have the [API docs repository](https://github.com/ValFraNath/apothiquiz-api-docs) cloned next to the main repository.
 
 ```bash
 $ ls -l MAIN_FOLDER
@@ -20,52 +19,31 @@ wiki/
 [... other files]
 ```
 
-## Set the `.env`
-The `.env` is a file containing all the environment variables required to run the server, [specific to your environment](https://12factor.net/config).
-It must be in the `server/` directory.
+## Get started with `docker compose` (recommended)
 
-<details>
-<summary><code>.env</code> example content</summary>
+Docker allows to quickly setup a database and a fake ldap server used for authentication in the app. After installing the [requirements](#requirements), simply run `./dev-env.sh start` in your cloned repository and follow the instructions.
 
-```.env
-# Database
-DB_HOST=localhost
-DB_USER=apothiquizUser
-DB_PASSWORD=p@ssword
-DB_DATABASE=apothiquizDb
-DB_DATABASE_TEST=apothiquizTestDb
+This need to have the mariadb (3306) and ldap (636) ports available on your machines, or you can override them in both `dev.env` and [docker-compose.override.yml](https://docs.docker.com/compose/extends/#adding-and-overriding-configuration).
 
-# Token private keys : for production, these keys must be a random hash !
-# https://www.random.org/passwords/?num=5&len=24&format=html&rnd=new or `openssl rand -base64 32`
-ACCESS_TOKEN_KEY=ACCESS_TMP 
-REFRESH_TOKEN_KEY=REFRESH_TMP
-
-#LDAP AUTH
-LDAP_URL='ldap://ldap.univ-fcomte.fr'
-LDAP_DOMAIN='ou=people,dc=univ-fcomte,dc=fr'
-```
-</details>
-
-## Dev environment using Docker (recommended)
-
-Docker allows to keep the same NodeJS and MariaDB easily, without interfering with the rest of your machine.
-
-1. Install [`docker`](https://docs.docker.com/get-docker/) and [`docker-compose`](https://docs.docker.com/compose/install/) on your computer
-2. Launch all the services with `docker-compose up` within the cloned repository
-3. Access the dev version at `http://localhost:3000`
-4. (optional) Seed some molecules in the database by running in another terminal `docker-compose exec -T mariadb_db mariadb -proot apothiquizDb < ./server/test/required-data/molecules.sql`
-5. Shutdown the services with ctrl+c and then `docker-compose down`
+You can list the different commands provided by the script by running `./dev-env.sh help`.
 
 ## Dev environment using plain MariaDB, NodeJS and npm
 
 <details>
 <summary>Click to see instructions</summary>
 
+This setup require to install all the dependencies on your machine and will likely be longer.
+
+### Install dependencies
+
+With the above requirements, you have to install `mariadb` and an ldap server on your machine.
+This is not the recommended path, so please figure out yourself how to do this, and then come to update this documentation.
+
 ### Create the database
 
 ```sql
 # Create the apothiquiz user
-CREATE USER 'apothiquizUser'@'localhost' IDENTIFIED BY 'p@ssword';
+CREATE USER 'apothiquizUser'@'localhost' IDENTIFIED BY 'apothiquizPassword';
 
 # Create the database
 CREATE DATABASE apothiquizDb;
@@ -82,6 +60,13 @@ Insert test data in the database with the scripts in `./server/test/required_dat
 
 Run `npm install` (or `npm i`) in both `server/` and `client/` directories to install all dependencies with `npm`.
 
+## Set the `.env`
+
+The `.env` is a file containing all the environment variables required to run the server, [specific to your environment](https://12factor.net/config).
+It must be in the `server/` directory.
+
+You can use the main `.env.example` as a starting point.
+
 ### Run development server
 
 You can use [`nodemon`](https://nodemon.io/) to auto-reload the server on changes.
@@ -89,7 +74,7 @@ For the client, use `npm run start` to start the Create-React-App script, which 
 
 </details>
 
-## Load testing
+## Seeding
 
-Use `npm run test:generate-data <number-of-users> <number-of-duels>` to generate fake data in your dev database.
+Use `npm run test:generate-data <number-of-users> <number-of-duels>` in the `server` folder to generate fake data in your dev database.
 It take approximately 10 minutes for 300 users and 3000 rounds (the default settings).
